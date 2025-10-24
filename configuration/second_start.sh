@@ -1,0 +1,1 @@
+#script che sopstituisce lo start dopo il primo boot

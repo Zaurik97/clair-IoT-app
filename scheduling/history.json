@@ -1,0 +1,32 @@
+{
+    "done":[
+        {
+            "timestamp":"",
+            "from":"scheduling",
+            "timing":"45",
+            "bottle_tag":"46 09 9B 03",
+            "server_known":"false"
+        },
+        {
+            "timestamp":"",
+            "from":"button",
+            "timing":"25",
+            "bottle_tag":"46 09 9B 03",
+            "server_known":"false"
+        },
+        {
+            "timestamp":"",
+            "from":"server",
+            "timing":"35",
+            "bottle_tag":"46 09 9B 03",
+            "server_known":"true"
+        },
+        {
+            "timestamp":"",
+            "from":"button",
+            "timing":"25",
+            "bottle_tag":"46 09 9B 03",
+            "server_known":"true"
+        }
+    ]
+}

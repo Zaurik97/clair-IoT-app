@@ -1,0 +1,3 @@
+@reboot timestamp=$(date +"%Y%m%d_%H%M%S") &
+log_file="log_$timestamp.txt" &
+/home/aureliopi/start.sh > "/home/aureliopi/${log_file}" &

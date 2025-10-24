@@ -1,0 +1,1328 @@
+[
+    {
+        "id": "d3680b6aecdd0142",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "897634d092e7958d",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "8a680f92.c0d68",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "6ae546e7256d4d2f",
+        "type": "MySQLdatabase",
+        "name": "clair",
+        "host": "80.240.26.46",
+        "port": "3306",
+        "db": "clair",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "2a418162cb2cc9be",
+        "type": "serial-port",
+        "serialport": "/dev/serial0",
+        "serialbaud": "9600",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": "10000"
+    },
+    {
+        "id": "7e06dc91b285d791",
+        "type": "rpi-gpio in",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "pin": "27",
+        "intype": "tri",
+        "debounce": "25",
+        "read": false,
+        "bcm": true,
+        "x": 210,
+        "y": 300,
+        "wires": [
+            [
+                "1261c4af0be532cb"
+            ]
+        ]
+    },
+    {
+        "id": "3f6034545ae391f3",
+        "type": "rpi-gpio out",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "pin": "17",
+        "set": true,
+        "level": "0",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 420,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "1261c4af0be532cb",
+        "type": "debug",
+        "z": "d3680b6aecdd0142",
+        "name": "debug 13",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 400,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "bdc91802600529d4",
+        "type": "inject",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1",
+        "payloadType": "num",
+        "x": 230,
+        "y": 360,
+        "wires": [
+            [
+                "3f6034545ae391f3"
+            ]
+        ]
+    },
+    {
+        "id": "0414512bbf928c88",
+        "type": "inject",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "0",
+        "payloadType": "num",
+        "x": 230,
+        "y": 420,
+        "wires": [
+            [
+                "3f6034545ae391f3"
+            ]
+        ]
+    },
+    {
+        "id": "e3a3674b23615a6e",
+        "type": "rc522",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "blockedFor": "1",
+        "x": 210,
+        "y": 480,
+        "wires": [
+            [
+                "c3f301b4bc92de01"
+            ]
+        ]
+    },
+    {
+        "id": "c3f301b4bc92de01",
+        "type": "debug",
+        "z": "d3680b6aecdd0142",
+        "name": "debug 14",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 380,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "2f9d21e3a8aa99db",
+        "type": "inject",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "AT",
+        "payloadType": "str",
+        "x": 330,
+        "y": 600,
+        "wires": [
+            [
+                "159283b969bb1ced"
+            ]
+        ]
+    },
+    {
+        "id": "7839428ad4fe79d0",
+        "type": "inject",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "AT+CFUN=1",
+        "payloadType": "str",
+        "x": 350,
+        "y": 640,
+        "wires": [
+            [
+                "159283b969bb1ced"
+            ]
+        ]
+    },
+    {
+        "id": "30279fb9cfbfc46b",
+        "type": "inject",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "AT+CMGF=1",
+        "payloadType": "str",
+        "x": 350,
+        "y": 680,
+        "wires": [
+            [
+                "159283b969bb1ced"
+            ]
+        ]
+    },
+    {
+        "id": "8043dd7fd3133cce",
+        "type": "inject",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "AT+CMGS=\"+393492745282\"",
+        "payloadType": "str",
+        "x": 400,
+        "y": 720,
+        "wires": [
+            [
+                "159283b969bb1ced"
+            ]
+        ]
+    },
+    {
+        "id": "c0f4f3a682b61ca8",
+        "type": "inject",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Hello",
+        "payloadType": "str",
+        "x": 330,
+        "y": 760,
+        "wires": [
+            [
+                "6af5e836422009fd"
+            ]
+        ]
+    },
+    {
+        "id": "159283b969bb1ced",
+        "type": "function",
+        "z": "d3680b6aecdd0142",
+        "name": "function 14",
+        "func": "msg.payload += Buffer.from(\"0D\", \"hex\");\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 770,
+        "y": 660,
+        "wires": [
+            [
+                "ae192653fc2a3bbe"
+            ]
+        ]
+    },
+    {
+        "id": "6af5e836422009fd",
+        "type": "function",
+        "z": "d3680b6aecdd0142",
+        "name": "function 15",
+        "func": "msg.payload += Buffer.from(\"1a\", \"hex\");\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 760,
+        "wires": [
+            [
+                "159283b969bb1ced"
+            ]
+        ]
+    },
+    {
+        "id": "45ee59795afda8be",
+        "type": "debug",
+        "z": "d3680b6aecdd0142",
+        "name": "debug 19",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "2b631c81fbf405ab",
+        "type": "serial in",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "serial": "2a418162cb2cc9be",
+        "x": 330,
+        "y": 880,
+        "wires": [
+            [
+                "45ee59795afda8be"
+            ]
+        ]
+    },
+    {
+        "id": "ae192653fc2a3bbe",
+        "type": "serial request",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "serial": "2a418162cb2cc9be",
+        "x": 970,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "17047e0fa479042b",
+        "type": "inject",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "AT+csq",
+        "payloadType": "str",
+        "x": 330,
+        "y": 560,
+        "wires": [
+            [
+                "159283b969bb1ced"
+            ]
+        ]
+    },
+    {
+        "id": "37f0f7a3c328ddb2",
+        "type": "inject",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "AT+CMGL=\"ALL\"",
+        "payloadType": "str",
+        "x": 340,
+        "y": 520,
+        "wires": [
+            [
+                "159283b969bb1ced"
+            ]
+        ]
+    },
+    {
+        "id": "a665e9e6b4e42294",
+        "type": "inject",
+        "z": "d3680b6aecdd0142",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "AT+CBAND?",
+        "payloadType": "str",
+        "x": 630,
+        "y": 500,
+        "wires": [
+            [
+                "159283b969bb1ced"
+            ]
+        ]
+    },
+    {
+        "id": "2b0b4d81e09ea3cc",
+        "type": "function",
+        "z": "897634d092e7958d",
+        "name": "function 1",
+        "func": "\nmsg.topic = \"INSERT INTO amianto_sessions (\" + msg.payload.fieldNames[0] + msg.payload.fieldNames[1]  + \")  VALUES  ( \" + msg.payload.fieldValues[0] + msg.payload.fieldValues[1] + \")\"\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 120,
+        "wires": [
+            [
+                "9740ae24ef30d2c8"
+            ]
+        ]
+    },
+    {
+        "id": "2a8191fe1a9762cd",
+        "type": "function",
+        "z": "897634d092e7958d",
+        "name": "function 2",
+        "func": "var temp = global.get(\"Temp\");\nvar date = Date.now\nmsg.payload = {\n    fieldNames :\n    [\n        \"codice_rfid,\",\n        \"id_session_type\"\n    ],\n    fieldValues :\n    [\n        \"'\" + msg.payload + \"'\" + \",\",\n        \"'\" + temp.sessionType + \"'\"\n    ]\n}\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 120,
+        "wires": [
+            [
+                "2b0b4d81e09ea3cc"
+            ]
+        ]
+    },
+    {
+        "id": "70cebb61cc9fce70",
+        "type": "function",
+        "z": "897634d092e7958d",
+        "name": "function 5",
+        "func": "if (context.get(\"counter\") === undefined) {\n    context.set(\"counter\", 0);\n    var GlobalTemp = {};\n    GlobalTemp.sessionType = 0;\n    GlobalTemp.inLoop = 0;\n    GlobalTemp.rfidOperator = \"\";\n    GlobalTemp.table = new Array();\n    global.set(\"Temp\", GlobalTemp);\n}\nvar temp = global.get(\"Temp\");\nvar x = String(msg.payload);\nif(x.length <8){\n    if((parseFloat(x)*10)%10 != 0){\n        return [msg,[],[]];\n    }\n    if (!temp.inLoop) \n        return [[],[],msg];\n}\nif (!temp.inLoop){\n    msg.payload = msg.payload.slice(0, -2);\n    return [[],msg,[]];\n}\n    \n\n",
+        "outputs": 3,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 80,
+        "y": 120,
+        "wires": [
+            [],
+            [
+                "0d120532d926c457"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "dc8d25acbeb6cdc2",
+        "type": "change",
+        "z": "897634d092e7958d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "Temp.sessionType",
+                "pt": "global",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "05ab13244c815d39",
+        "type": "function",
+        "z": "897634d092e7958d",
+        "name": "function 7",
+        "func": "msg.payload = msg.payload[0].validation_flag;\nif(msg.payload){\n    msg.topic = \n    msg.payload = \"valid\";\n    return [[],msg];\n}  \nreturn [msg,[]]",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1320,
+        "y": 100,
+        "wires": [
+            [
+                "9e1560d295ba1cdf",
+                "71d61a3279770bbc"
+            ],
+            [
+                "1da61e7017860fed"
+            ]
+        ]
+    },
+    {
+        "id": "71d61a3279770bbc",
+        "type": "delay",
+        "z": "897634d092e7958d",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "100",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1190,
+        "y": 20,
+        "wires": [
+            [
+                "f57f3191cf7c36de"
+            ]
+        ]
+    },
+    {
+        "id": "9e1560d295ba1cdf",
+        "type": "change",
+        "z": "897634d092e7958d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "Temp.inLoop",
+                "pt": "global",
+                "to": "1",
+                "tot": "num"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1550,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1da61e7017860fed",
+        "type": "function",
+        "z": "897634d092e7958d",
+        "name": "TOFIX",
+        "func": "var temp = global.get(\"Temp\");\nvar rfid = temp.rfidOperator;\nmsg.topic = \"SELECT name FROM amianto_tags WHERE tags = '\" + \"\" +rfid+\"'\";\nreturn [msg];",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1490,
+        "y": 160,
+        "wires": [
+            [
+                "6ca83ac4b3c530f5"
+            ]
+        ]
+    },
+    {
+        "id": "c824fbc4803b7920",
+        "type": "change",
+        "z": "897634d092e7958d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "Temp.rfidOperator",
+                "pt": "global",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0d120532d926c457",
+        "type": "change",
+        "z": "897634d092e7958d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "Temp.inLoop",
+                "pt": "global",
+                "to": "1",
+                "tot": "num"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 330,
+        "y": 120,
+        "wires": [
+            [
+                "2a8191fe1a9762cd"
+            ]
+        ]
+    },
+    {
+        "id": "f57f3191cf7c36de",
+        "type": "function",
+        "z": "897634d092e7958d",
+        "name": "function 6",
+        "func": "\nmsg.topic = \"SELECT validation_flag FROM amianto_sessions ORDER BY id_sessions DESC LIMIT 1\"\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1020,
+        "y": 100,
+        "wires": [
+            [
+                "dd927294528060ea"
+            ]
+        ]
+    },
+    {
+        "id": "b3e163ecdc57fec3",
+        "type": "change",
+        "z": "897634d092e7958d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "Temp.table",
+                "pt": "global",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 2020,
+        "y": 120,
+        "wires": [
+            [
+                "1ecac1f261a5ef59"
+            ]
+        ]
+    },
+    {
+        "id": "9740ae24ef30d2c8",
+        "type": "mysql",
+        "z": "897634d092e7958d",
+        "mydb": "6ae546e7256d4d2f",
+        "name": "",
+        "x": 870,
+        "y": 120,
+        "wires": [
+            [
+                "f57f3191cf7c36de"
+            ]
+        ]
+    },
+    {
+        "id": "dd927294528060ea",
+        "type": "mysql",
+        "z": "897634d092e7958d",
+        "mydb": "6ae546e7256d4d2f",
+        "name": "",
+        "x": 1170,
+        "y": 100,
+        "wires": [
+            [
+                "05ab13244c815d39"
+            ]
+        ]
+    },
+    {
+        "id": "6ca83ac4b3c530f5",
+        "type": "mysql",
+        "z": "897634d092e7958d",
+        "mydb": "6ae546e7256d4d2f",
+        "name": "",
+        "x": 1650,
+        "y": 140,
+        "wires": [
+            [
+                "7002179f8f2523c5",
+                "98aab1798a77ec84"
+            ]
+        ]
+    },
+    {
+        "id": "1ecac1f261a5ef59",
+        "type": "change",
+        "z": "897634d092e7958d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "Temp.inLoop",
+                "pt": "global",
+                "to": "0",
+                "tot": "num"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 2270,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7002179f8f2523c5",
+        "type": "function",
+        "z": "897634d092e7958d",
+        "name": "function 11",
+        "func": "msg.topic = \"SELECT time_end FROM amianto_sessions WHERE id_sessions = (SELECT MAX(id_sessions) FROM amianto_sessions)\";\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1830,
+        "y": 160,
+        "wires": [
+            [
+                "b13243df7e232880"
+            ]
+        ]
+    },
+    {
+        "id": "b13243df7e232880",
+        "type": "mysql",
+        "z": "897634d092e7958d",
+        "mydb": "6ae546e7256d4d2f",
+        "name": "",
+        "x": 1990,
+        "y": 160,
+        "wires": [
+            [
+                "0cb3be40458e4722"
+            ]
+        ]
+    },
+    {
+        "id": "98aab1798a77ec84",
+        "type": "function",
+        "z": "897634d092e7958d",
+        "name": "function 9",
+        "func": "var element = {\n    \"name\": msg.payload[0].name,\n    \"endTime\": 1\n}\nvar temp = global.get(\"Temp\");\nvar table = temp.table;\ntable.push(element);\nmsg.payload = table;\nreturn [msg];",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1820,
+        "y": 120,
+        "wires": [
+            [
+                "b3e163ecdc57fec3"
+            ]
+        ]
+    },
+    {
+        "id": "bca59bbd42e49891",
+        "type": "function",
+        "z": "897634d092e7958d",
+        "name": "function 12",
+        "func": "do{\n    var temp = global.get(\"Temp\");\n    var table = temp.table;\n    var lastElement = table.pop();\n}while (lastElement.endTime !=1)\n\nvar element ={\n    \"name\":lastElement.name,\n    \"endTime\":msg.payload[0].time_end\n}\n\ntable.push(element);\nmsg.payload = table;\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2330,
+        "y": 160,
+        "wires": [
+            [
+                "6d2b2bd2c9cdf590"
+            ]
+        ]
+    },
+    {
+        "id": "6d2b2bd2c9cdf590",
+        "type": "change",
+        "z": "897634d092e7958d",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "Temp.table",
+                "pt": "global",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 2540,
+        "y": 160,
+        "wires": [
+            [
+                "38c88e2cfbaf2116"
+            ]
+        ]
+    },
+    {
+        "id": "0cb3be40458e4722",
+        "type": "delay",
+        "z": "897634d092e7958d",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "50",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 2150,
+        "y": 160,
+        "wires": [
+            [
+                "bca59bbd42e49891"
+            ]
+        ]
+    },
+    {
+        "id": "38c88e2cfbaf2116",
+        "type": "delay",
+        "z": "897634d092e7958d",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "50",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 2750,
+        "y": 200,
+        "wires": [
+            [
+                "600fecaf9a581aa0"
+            ]
+        ]
+    },
+    {
+        "id": "600fecaf9a581aa0",
+        "type": "function",
+        "z": "897634d092e7958d",
+        "name": "function 13",
+        "func": "msg.payload = \"\";\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2930,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3353a91d.ba8e06",
+        "type": "inject",
+        "z": "8a680f92.c0d68",
+        "name": "",
+        "props": [
+            {
+                "p": "number",
+                "v": "+392492745282",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "test message",
+        "payloadType": "str",
+        "x": 110,
+        "y": 120,
+        "wires": [
+            [
+                "9681e14b.bc648",
+                "34fab362.7558bc"
+            ]
+        ]
+    },
+    {
+        "id": "583daf84.f80fd",
+        "type": "function",
+        "z": "8a680f92.c0d68",
+        "name": "",
+        "func": "msg.payload=\"at+cmgs=\\\"\" + msg.number + \"\\\"\";\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 160,
+        "wires": [
+            [
+                "5627fbbc157712a0",
+                "931db34e51a539f9"
+            ]
+        ]
+    },
+    {
+        "id": "d3893b5.e6226c8",
+        "type": "delay",
+        "z": "8a680f92.c0d68",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "800",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 690,
+        "y": 300,
+        "wires": [
+            [
+                "5627fbbc157712a0",
+                "931db34e51a539f9"
+            ]
+        ]
+    },
+    {
+        "id": "93b69a6b.3a00c8",
+        "type": "function",
+        "z": "8a680f92.c0d68",
+        "name": "",
+        "func": "var chr = String.fromCharCode(26);\nmsg.payload = chr;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 300,
+        "wires": [
+            [
+                "d3893b5.e6226c8"
+            ]
+        ]
+    },
+    {
+        "id": "de0fe5a9.9e2578",
+        "type": "delay",
+        "z": "8a680f92.c0d68",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "500",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "outputs": 1,
+        "x": 550,
+        "y": 220,
+        "wires": [
+            [
+                "5627fbbc157712a0",
+                "931db34e51a539f9"
+            ]
+        ]
+    },
+    {
+        "id": "9681e14b.bc648",
+        "type": "delay",
+        "z": "8a680f92.c0d68",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "500",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "outputs": 1,
+        "x": 270,
+        "y": 160,
+        "wires": [
+            [
+                "583daf84.f80fd",
+                "93b69a6b.3a00c8",
+                "de0fe5a9.9e2578"
+            ]
+        ]
+    },
+    {
+        "id": "34fab362.7558bc",
+        "type": "change",
+        "z": "8a680f92.c0d68",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "at+cmgf=1",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 300,
+        "y": 100,
+        "wires": [
+            [
+                "5627fbbc157712a0",
+                "931db34e51a539f9"
+            ]
+        ]
+    },
+    {
+        "id": "552d7d5b.07dcb4",
+        "type": "comment",
+        "z": "8a680f92.c0d68",
+        "name": "Send SMS",
+        "info": "",
+        "x": 80,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "5627fbbc157712a0",
+        "type": "debug",
+        "z": "8a680f92.c0d68",
+        "name": "debug 16",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 920,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "931db34e51a539f9",
+        "type": "serial request",
+        "z": "8a680f92.c0d68",
+        "name": "",
+        "serial": "2a418162cb2cc9be",
+        "x": 990,
+        "y": 140,
+        "wires": [
+            [
+                "4382fec23abbea15"
+            ]
+        ]
+    },
+    {
+        "id": "4382fec23abbea15",
+        "type": "debug",
+        "z": "8a680f92.c0d68",
+        "name": "debug 17",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1220,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "8dd8673482f35b46",
+        "type": "serial request",
+        "z": "8a680f92.c0d68",
+        "name": "",
+        "serial": "2a418162cb2cc9be",
+        "x": 880,
+        "y": 480,
+        "wires": [
+            [
+                "9eea45ea16e73fe3"
+            ]
+        ]
+    },
+    {
+        "id": "9eea45ea16e73fe3",
+        "type": "debug",
+        "z": "8a680f92.c0d68",
+        "name": "debug 18",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1060,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "b24fe3bb90e422d6",
+        "type": "inject",
+        "z": "8a680f92.c0d68",
+        "name": "",
+        "props": [
+            {
+                "p": "number",
+                "v": "+392492745282",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "test message",
+        "payloadType": "str",
+        "x": 450,
+        "y": 480,
+        "wires": [
+            [
+                "a52e558b56ec894e"
+            ]
+        ]
+    },
+    {
+        "id": "a52e558b56ec894e",
+        "type": "change",
+        "z": "8a680f92.c0d68",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "at+csq",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 660,
+        "y": 480,
+        "wires": [
+            [
+                "8dd8673482f35b46"
+            ]
+        ]
+    }
+]

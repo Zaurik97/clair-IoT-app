@@ -1,0 +1,22 @@
+{
+    "base":{
+        "uid":"5F93678BGT43W45DF",
+        "timing":"25",
+        "version":"1.0",
+        "sim":{
+            "number":"+882360023135805",
+            "ICCID":"8944501905220161686",
+            "active":1
+            },
+        "raspberry":{
+            "IP":"192.168.1.189",
+            "username": "clair12",
+            "password":"clair"
+        }
+    },
+    "client":{
+        "id":"F72B3C4GT5Q896WQF345C",
+        "name":"Ambulanza 107C",
+        "surname":""
+    }
+}
